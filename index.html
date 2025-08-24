@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agence Immobilière — Votre agence</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <!--
+    FICHIER: index.html
+    USAGE: Enregistrer ce fichier, ouvrir dans VS Code et faire "Live Server" ou l'ouvrir dans le navigateur.
+
+    COMMENT EDITER (rechercher "EDIT HERE"):
+    - EDIT HERE:/* Company Info */ (nom, téléphone, email, adresse)
+    - Remplacer les images d'exemple dans les cartes propriétés (src)
+    - Remplacer l'ID Formspree dans le formulaire contact ou configurer Netlify Forms
+    - Modifier les couleurs via les variables CSS : --primary, --accent
+
+    NOTE SUR DIVI: Divi est un thème premium WordPress. On ne peut pas utiliser Divi tel quel dans un site 100% HTML, mais ce template imite le style "premium Divi" : sections larges, CTA marquants, cartes épurées et effets subtils.
+  -->
+
+  <style>
+    :root{
+      --primary:#6c5ce7; /* couleur principale (violet Divi-like) */
+      --accent:#00b894; /* accent secondaire */
+      --bg:#f7f8fb;
+      --text:#212529;
+      --muted:#6c757d;
+      --radius:14px;
+      --card-shadow: 0 6px 22px rgba(28,28,30,0.08);
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+
+    /* Container */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{backdrop-filter: blur(6px); position:sticky; top:0; z-index:50; background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.7)); border-bottom:1px solid rgba(0,0,0,0.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{display:flex;flex-direction:column}
+    .logo h1{margin:0;font-size:18px;letter-spacing:-0.2px}
+    .logo p{margin:0;font-size:12px;color:var(--muted)}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--text);text-decoration:none;font-weight:600}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--primary);color:white;text-decoration:none;font-weight:600}
+    .btn.alt{background:transparent;border:1px solid rgba(0,0,0,0.08);color:var(--text)}
+
+    /* Mobile menu */
+    .menu-toggle{display:flex;align-items:center;gap:10px}
+    .menu-btn{display:inline-flex;padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:white}
+
+    /* Hero */
+    .hero{padding:56px 0 72px;position:relative}
+    .hero-inner{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85)); padding:28px;border-radius:18px;box-shadow:var(--card-shadow)}
+    .hero-visual{min-height:320px;border-radius:18px;overflow:hidden;box-shadow:var(--card-shadow)}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--primary),#a29bfe);color:white;font-weight:700;font-size:13px}
+    .hero h2{margin:12px 0 8px;font-size:28px}
+    .hero p.lead{margin:0;color:var(--muted)}
+
+    /* Properties grid */
+    .properties{padding:46px 0}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{background:white;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);display:flex;flex-direction:column}
+    .card img{width:100%;height:200px;object-fit:cover}
+    .card-body{padding:16px;flex:1;display:flex;flex-direction:column;gap:8px}
+    .meta{display:flex;align-items:center;justify-content:space-between}
+    .price{font-weight:700;color:var(--primary)}
+    .tags{display:flex;gap:8px}
+    .tag{background:rgba(0,0,0,0.06);padding:6px 8px;border-radius:8px;font-size:13px}
+
+    /* Contact */
+    .contact{padding:36px 0 80px}
+    form{background:white;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);display:grid;gap:12px}
+    input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-size:14px}
+    .form-row{display:grid;grid-template-columns:1fr;gap:12px}
+
+    /* Footer */
+    footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+
+    /* Responsive: tablets and up */
+    @media(min-width:700px){
+      .hero-inner{grid-template-columns:1fr 520px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .form-row{grid-template-columns:1fr 1fr}
+    }
+    /* Desktop */
+    @media(min-width:1100px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      header .nav{height:84px}
+      .hero h2{font-size:36px}
+    }
+
+    /* Accessibility focus */
+    a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(108,92,231,0.18);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <!-- EDIT HERE: Company Info -->
+  <!-- Remplacez le nom, téléphone, email, adresse ci-dessous -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">
+          <h1>Agence VillaRéale</h1>
+          <p class="muted">Achat • Vente • Location</p>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#properties">Propriétés</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="menu-toggle">
+        <a class="btn" href="#contact">Contactez-nous</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-inner">
+        <div class="hero-card">
+          <span class="kicker">Nouveau</span>
+          <h2>Trouvez la maison de vos rêves — rapidement et en toute confiance</h2>
+          <p class="lead">Nous proposons des appartements, villas et terrains sélectionnés avec soin. Services personnalisés pour acheteurs et vendeurs.</p>
+
+          <div style="display:flex;gap:12px;margin-top:18px">
+            <a class="btn" href="#properties">Voir les propriétés</a>
+            <a class="btn alt" href="#contact">Demander un devis</a>
+          </div>
+
+          <div style="margin-top:18px;font-size:14px;color:var(--muted)">
+            <strong>Téléphone:</strong> +229 46 83 92 37 &nbsp; • &nbsp; <strong>Email:</strong> contact@villaréal.com
+          </div>
+
+          <div style="margin-top:16px;font-size:13px;color:var(--muted)">Adresse: Cotonou, Bénin</div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- EDIT HERE: Remplacez l'image par celle de votre agence -->
+          <img src="Maison moderne.jpg" alt="Maison moderne" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="container" style="padding-bottom:8px">
+      <div style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div style="max-width:680px">
+          <h3>Nos services</h3>
+          <p class="muted">Évaluation gratuite, accompagnement juridique, visibilité maximale pour votre bien et recherche personnalisée pour les acheteurs.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <div style="background:white;padding:12px;border-radius:10px;box-shadow:var(--card-shadow);min-width:160px;text-align:center">
+            <div style="font-weight:700;color:var(--primary)">Estimation</div>
+            <div class="muted" style="font-size:13px">Gratuite & rapide</div>
+          </div>
+          <div style="background:white;padding:12px;border-radius:10px;box-shadow:var(--card-shadow);min-width:160px;text-align:center">
+            <div style="font-weight:700;color:var(--primary)">Vente</div>
+            <div class="muted" style="font-size:13px">Annonce pro</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="properties" class="properties container">
+      <h3>Propriétés en vedette</h3>
+      <div class="grid" style="margin-top:18px">
+
+        <!-- CARD 1 -->
+        <article class="card">
+          <!-- EDIT HERE: changer src, alt, prix, lieu, description -->
+          <img src="villa.jpg" alt="Villa 4 chambres" />
+          <div class="card-body">
+            <div class="meta">
+              <div>
+                <div class="muted">Villa • 4 ch</div>
+                <div class="price">150 000 000 XOF</div>
+              </div>
+              <div class="tags">
+                <div class="tag">Cotonou</div>
+                <div class="tag">Piscine</div>
+              </div>
+            </div>
+            <p class="muted" style="margin-top:6px">Belle villa moderne, quartier résidentiel, proche commerces.</p>
+            <div style="margin-top:auto;display:flex;gap:10px">
+              <a class="btn" href="#contact">Demander visite</a>
+              <a class="btn alt" href="#">Voir détails</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="card">
+          <img src="appartement.jpg" alt="Appartement moderne" />
+          <div class="card-body">
+            <div class="meta">
+              <div>
+                <div class="muted">Appartement • 2 ch</div>
+                <div class="price">35 000 000 XOF</div>
+              </div>
+              <div class="tags">
+                <div class="tag">Quartier central</div>
+              </div>
+            </div>
+            <p class="muted">Appart lumineux, vue dégagée, balcon spacieux.</p>
+            <div style="margin-top:auto;display:flex;gap:10px">
+              <a class="btn" href="#contact">Réserver visite</a>
+              <a class="btn alt" href="#">Voir détails</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="card">
+          <img src="Terrain.jpg" alt="Terrain à vendre" />
+          <div class="card-body">
+            <div class="meta">
+              <div>
+                <div class="muted">Terrain</div>
+                <div class="price">20 000 000 XOF</div>
+              </div>
+              <div class="tags">
+                <div class="tag">Zone résidentielle</div>
+              </div>
+            </div>
+            <p class="muted">Terrain plat, borné, idéal pour construction.</p>
+            <div style="margin-top:auto;display:flex;gap:10px">
+              <a class="btn" href="#contact">Contacter</a>
+              <a class="btn alt" href="#">Voir détails</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="contact container">
+      <h3>Contactez-nous</h3>
+      <div style="display:grid;grid-template-columns:1fr;gap:18px;margin-top:12px">
+        <div style="display:flex;gap:18px;flex-direction:column">
+          <div>
+            <strong>Agence VillaRéale</strong>
+            <div class="muted">Tél: +229 46 83 92 37</div>
+            <div class="muted">Email: contact@villaréal.com</div>
+          </div>
+
+          <!-- FORM: GitHub Pages ne gère pas les backends. Utilisez Formspree ou Netlify Forms. -->
+          <!-- EDIT HERE: Remplacer `your-form-id` par l'ID Formspree obtenu après inscription -->
+          <form action="https://formspree.io/f/your-form-id" method="POST" novalidate>
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Votre nom" required>
+              <input type="tel" name="phone" placeholder="Téléphone">
+            </div>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="text" name="subject" placeholder="Objet">
+            <textarea name="message" rows="5" placeholder="Votre message" required></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button type="submit" class="btn">Envoyer</button>
+              <a class="btn alt" href="mailto:contact@villaréal.com">Envoyer par email</a>
+            </div>
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="padding:18px 0 12px">© <span id="year"></span> Agence VillaRéale — Tous droits réservés</div>
+    </div>
+  </footer>
+
+  <script>
+    // Small JS: année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav simple: (if you add menu button later)
+    // Accessibility & small interactivity can be extended here.
+  </script>
+</body>
+</html>
